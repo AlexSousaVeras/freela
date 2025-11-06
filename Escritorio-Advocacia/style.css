@@ -1,0 +1,18 @@
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    
+}
+
+header {
+    background-color: rgb(127, 136, 136);
+    display: flex;
+    align-items: center;
+}
+
+.Logo {
+    height: 200px;
+}
+
+.Imgbut {
+    height: 80px;
+}

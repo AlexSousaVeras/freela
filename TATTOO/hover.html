@@ -1,0 +1,65 @@
+<!-- tooltip.html -->
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Tooltip Hover</title>
+<style>
+  .thumb {
+    width: 280px;
+    position: relative;
+    display: inline-block;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .thumb img {
+    display:block;
+    width:100%;
+    height:auto;
+  }
+
+  .tooltip {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    background: rgba(0,0,0,0.75);
+    color: #fff;
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 180ms ease, transform 180ms ease;
+    pointer-events: none; /* não atrapalha o hover do container */
+    white-space: nowrap;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.18);
+  }
+
+  .thumb:hover .tooltip,
+  .thumb:focus-within .tooltip {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* triângulo abaixo da tooltip opcional */
+  .tooltip::after {
+    content: "";
+    position: absolute;
+    left: 12px;
+    bottom: -6px;
+    border-width: 6px 6px 0 6px;
+    border-style: solid;
+    border-color: rgba(0,0,0,0.75) transparent transparent transparent;
+  }
+</style>
+</head>
+<body>
+
+<a href="#" class="thumb" tabindex="0">
+  <img src="https://picsum.photos/640/400?random=2" alt="Miniatura">
+  <span class="tooltip">Texto curto — mais info</span>
+</a>
+
+</body>
+</html>
